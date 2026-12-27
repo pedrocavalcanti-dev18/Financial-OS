@@ -1,6 +1,6 @@
 # Finance OS
 
-Plataforma web de gestão financeira multi-workspace para controle pessoal e empresarial, com leitura automática de comprovantes PIX por OCR, revisão humana, lançamentos financeiros, parcelamentos/dívidas, planilhas mensais (`.xlsx`), relatórios e auditoria imutável.
+Plataforma web de gestão financeira multi-workspace para controle pessoal e empresarial, com leitura automática de comprovantes PIX por OCR, revisão humana, lançamentos financeiros, parcelamentos/dívidas, planilhas mensais, relatórios e auditoria imutável.
 
 ---
 
@@ -14,10 +14,9 @@ Plataforma web de gestão financeira multi-workspace para controle pessoal e emp
 - **Convites Seguros**
   - Convite por e-mail (via SMTP configurável) e convite por código de uso limitado com validade máxima de **15 minutos** (armazenados por hash SHA-256, com rate limit contra força bruta).
 - **Controle de Horário de Acesso Financeiro (24h)**
-  - O Dono pode definir dias da semana, fuso horário IANA (padrão `America/Recife`) e múltiplos intervalos diários em formato 24h (ex.: `08:00–12:00` e `13:00–18:00`), aplicados diretamente no backend FastAPI.
+  - O Dono pode definir dias da semana, fuso horário IANA e múltiplos intervalos diários em formato 24h (ex.: `08:00–12:00` e `13:00–18:00`), aplicados diretamente no backend FastAPI.
 - **Comprovantes PIX & OCR Automático**
   - Upload de PNG, JPG/JPEG e PDF com validação de conteúdo, hash SHA-256 e processamento OCR automático (Tesseract + Poppler).
-  - Revisão e confirmação humana obrigatória antes de consolidar lançamentos.
   - Exclusão lógica preservando histórico de documentos apagados.
 - **Lançamentos, Dívidas e Planilhas Mensais**
   - Gestão completa de entradas, saídas, dívidas parceladas, alertas de atraso e dashboard consolidado.
