@@ -1,0 +1,20 @@
+{
+  "name": "@ai-company-os/agent-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nucleo de agentes com integracao ao OpenCode SDK",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-company-os/shared": "file:../shared",
+    "@opencode/sdk": "^2.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

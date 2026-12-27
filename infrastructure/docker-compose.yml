@@ -1,0 +1,154 @@
+# AI Company OS — Infraestrutura de desenvolvimento
+# Requer: Docker e Docker Compose
+#
+# Uso (a partir da raiz do repositório):
+#   docker compose --env-file .env -f infrastructure/docker-compose.yml up -d
+#
+# Postgres com pgvector (PG18) na porta 5433 por padrão (a 5432 pode estar
+# ocupada pelo PostgreSQL local do Windows). Senhas reais ficam apenas no .env
+# (ignorado pelo git).
+
+name: ai-company-os
+
+services:
+  # ===========================================================================
+  # PostgreSQL 18 + pgvector (memória vetorial e dados principais)
+  # ===========================================================================
+  postgres:
+    image: pgvector/pgvector:pg18
+    container_name: ai_os_postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres18}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+      POSTGRES_DB: ${POSTGRES_DB:-ai_company_os}
+    volumes:
+      # PG18 usa PGDATA=/var/lib/postgresql/18/docker; o volume é o diretório pai
+      - ai_os_postgres_data:/var/lib/postgresql
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ===========================================================================
+  # Finance PIX API (Python/FastAPI) — Ordem 005
+  # ===========================================================================
+  finance-api:
+    build:
+      context: ../apps/finance-api
+      dockerfile: Dockerfile
+    container_name: ai_finance_api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FINANCE_API_PORT:-8000}:8000"
+    environment:
+      FINANCE_ENVIRONMENT: ${FINANCE_ENVIRONMENT:-development}
+      FINANCE_API_PREFIX: ${FINANCE_API_PREFIX:-/api/v1}
+      FINANCE_LOG_LEVEL: ${FINANCE_LOG_LEVEL:-INFO}
+      FINANCE_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres18}:${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}@postgres:5432/${POSTGRES_DB:-ai_company_os}?connect_timeout=5
+      FINANCE_DB_SCHEMA: ${FINANCE_DB_SCHEMA:-finance}
+      FINANCE_JWT_SECRET: ${FINANCE_JWT_SECRET:?defina FINANCE_JWT_SECRET no .env}
+      FINANCE_JWT_ALGORITHM: ${FINANCE_JWT_ALGORITHM:-HS256}
+      FINANCE_ACCESS_TOKEN_MINUTES: ${FINANCE_ACCESS_TOKEN_MINUTES:-30}
+      FINANCE_REFRESH_TOKEN_DAYS: ${FINANCE_REFRESH_TOKEN_DAYS:-7}
+      FINANCE_CORS_ORIGINS: ${FINANCE_CORS_ORIGINS:-http://localhost:3000}
+      FINANCE_ADMIN_EMAIL: ${FINANCE_ADMIN_EMAIL:-}
+      FINANCE_ADMIN_PASSWORD: ${FINANCE_ADMIN_PASSWORD:-}
+      FINANCE_ADMIN_NAME: ${FINANCE_ADMIN_NAME:-Administrador}
+      FINANCE_STORAGE_DIR: /data/uploads
+      FINANCE_MAX_UPLOAD_BYTES: ${FINANCE_MAX_UPLOAD_BYTES:-10485760}
+      FINANCE_MAX_PDF_PAGES: ${FINANCE_MAX_PDF_PAGES:-10}
+      FINANCE_OCR_LANG: ${FINANCE_OCR_LANG:-por+eng}
+      FINANCE_OCR_TIMEOUT_SECONDS: ${FINANCE_OCR_TIMEOUT_SECONDS:-120}
+      FINANCE_OCR_DPI: ${FINANCE_OCR_DPI:-200}
+      FINANCE_OCR_MIN_CONFIDENCE: ${FINANCE_OCR_MIN_CONFIDENCE:-0.55}
+      FINANCE_PUBLIC_BASE_URL: ${FINANCE_PUBLIC_BASE_URL:-http://localhost:3000}
+      FINANCE_COOKIE_SECURE: ${FINANCE_COOKIE_SECURE:-false}
+      FINANCE_COOKIE_SAMESITE: ${FINANCE_COOKIE_SAMESITE:-lax}
+      FINANCE_TRUST_PROXY_HEADERS: ${FINANCE_TRUST_PROXY_HEADERS:-true}
+      FINANCE_PASSWORD_MIN_LENGTH: ${FINANCE_PASSWORD_MIN_LENGTH:-10}
+      FINANCE_LOGIN_MAX_ATTEMPTS: ${FINANCE_LOGIN_MAX_ATTEMPTS:-5}
+      FINANCE_LOGIN_LOCK_MINUTES: ${FINANCE_LOGIN_LOCK_MINUTES:-15}
+      FINANCE_LOGIN_RATE_LIMIT_PER_IP: ${FINANCE_LOGIN_RATE_LIMIT_PER_IP:-20}
+      FINANCE_REGISTER_RATE_LIMIT_PER_IP: ${FINANCE_REGISTER_RATE_LIMIT_PER_IP:-10}
+      FINANCE_VERIFY_RATE_LIMIT_PER_IP: ${FINANCE_VERIFY_RATE_LIMIT_PER_IP:-30}
+      FINANCE_RESEND_RATE_LIMIT_PER_IP: ${FINANCE_RESEND_RATE_LIMIT_PER_IP:-10}
+      FINANCE_FORGOT_RATE_LIMIT_PER_IP: ${FINANCE_FORGOT_RATE_LIMIT_PER_IP:-10}
+      FINANCE_AUTH_RATE_WINDOW_SECONDS: ${FINANCE_AUTH_RATE_WINDOW_SECONDS:-60}
+      FINANCE_EMAIL_CODE_TTL_MINUTES: ${FINANCE_EMAIL_CODE_TTL_MINUTES:-15}
+      FINANCE_EMAIL_CODE_RESEND_COOLDOWN_SECONDS: ${FINANCE_EMAIL_CODE_RESEND_COOLDOWN_SECONDS:-60}
+      FINANCE_EMAIL_CODE_MAX_RESENDS_PER_HOUR: ${FINANCE_EMAIL_CODE_MAX_RESENDS_PER_HOUR:-5}
+      FINANCE_EMAIL_CODE_MAX_ATTEMPTS: ${FINANCE_EMAIL_CODE_MAX_ATTEMPTS:-5}
+      FINANCE_PASSWORD_RESET_TTL_MINUTES: ${FINANCE_PASSWORD_RESET_TTL_MINUTES:-30}
+      FINANCE_PASSWORD_RESET_COOLDOWN_SECONDS: ${FINANCE_PASSWORD_RESET_COOLDOWN_SECONDS:-60}
+      FINANCE_PASSWORD_RESET_MAX_PER_HOUR: ${FINANCE_PASSWORD_RESET_MAX_PER_HOUR:-5}
+      FINANCE_SMTP_HOST: ${FINANCE_SMTP_HOST:-}
+      FINANCE_SMTP_PORT: ${FINANCE_SMTP_PORT:-587}
+      FINANCE_SMTP_USERNAME: ${FINANCE_SMTP_USERNAME:-}
+      FINANCE_SMTP_PASSWORD: ${FINANCE_SMTP_PASSWORD:-}
+      FINANCE_SMTP_FROM_EMAIL: ${FINANCE_SMTP_FROM_EMAIL:-}
+      FINANCE_SMTP_FROM_NAME: ${FINANCE_SMTP_FROM_NAME:-Finance PIX}
+      FINANCE_SMTP_SECURITY: ${FINANCE_SMTP_SECURITY:-starttls}
+      FINANCE_SMTP_TIMEOUT_SECONDS: ${FINANCE_SMTP_TIMEOUT_SECONDS:-15}
+      FINANCE_DEV_EMAIL_OUTBOX_ENABLED: ${FINANCE_DEV_EMAIL_OUTBOX_ENABLED:-false}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ai_finance_uploads:/data/uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ===========================================================================
+  # Redis (cache, filas e sessões)
+  # ===========================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: ai_os_redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    command:
+      [
+        "sh",
+        "-c",
+        "exec redis-server --save '' --appendonly no $${REDIS_PASSWORD:+--requirepass \"$$REDIS_PASSWORD\"}",
+      ]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "if [ -n \"$$REDIS_PASSWORD\" ]; then redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping; else redis-cli ping; fi",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+volumes:
+  ai_os_postgres_data:
+  ai_os_redis_data:
+  ai_finance_uploads:

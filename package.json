@@ -1,0 +1,40 @@
+{
+  "name": "ai-company-os",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI Company OS — Fundação da plataforma multiagentes empresarial",
+  "author": "AI Company OS Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "apps/dashboard",
+    "apps/api",
+    "packages/shared",
+    "packages/agent-core",
+    "packages/model-router",
+    "packages/memory-engine",
+    "packages/task-engine"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:dashboard": "npm run dev --workspace=apps/dashboard",
+    "build:packages": "npm run build --workspace=packages/shared && npm run build --workspace=packages/agent-core && npm run build --workspace=packages/model-router && npm run build --workspace=packages/memory-engine && npm run build --workspace=packages/task-engine",
+    "build:api": "npm run build --workspace=apps/api",
+    "build:dashboard": "npm run build --workspace=apps/dashboard",
+    "build:all": "npm run build:packages && npm run build:api && npm run build:dashboard",
+    "typecheck": "npm run build:packages && npm run typecheck --workspace=apps/api && npm run typecheck --workspace=apps/dashboard",
+    "db:migrate": "npm run migrate --workspace=apps/api",
+    "pretest": "npm run build:packages && npm run build:api",
+    "test": "node --test tests",
+    "demo:ordem003": "node scripts/demo-ordem003.mjs --simulated",
+    "demo:ordem003:real": "node scripts/demo-ordem003.mjs --real",
+    "demo:ordem0031": "node scripts/run-ordem0031.mjs --simulated",
+    "demo:ordem0031:real": "node scripts/run-ordem0031.mjs --real",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,140 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+:root {
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-roboto-mono: "Roboto Mono", ui-monospace, monospace;
+  --brand-primary: #1B2A38;
+  --brand-primary-dark: #14212C;
+  --brand-secondary: #263B4D;
+  --brand-tertiary: #344B5D;
+  --brand-soft: #EAF0F3;
+  --bg-canvas: #F5F7F9;
+  --bg-secondary: #EEF2F5;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #1B2A38;
+  --text-secondary: #718096;
+  --border-default: #E1E7EC;
+  --color-positive: #16A36A;
+  --color-negative: #E05265;
+  --color-pending: #E8AD42;
+}
+
+.dark {
+  --bg-canvas: #101820;
+  --bg-secondary: #17232E;
+  --bg-surface: #1B2A38;
+  --bg-elevated: #263B4D;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0BEC8;
+  --border-default: #344B5D;
+  --brand-soft: #263B4D;
+  --brand-highlight: #526778;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  @apply antialiased;
+  font-family: var(--font-inter);
+}
+
+/* Scrollbar limpa */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #344B5D;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #344B5D;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #526778;
+}
+
+/* Adaptação global consistente do Tema Escuro (#101820 / #17232E / #1B2A38 / #263B4D / #344B5D) */
+/* Áreas marcadas com data-keep-light="true" (ex.: pílula ativa da sidebar, tela pública/login) preservam cores fixas */
+.dark .bg-\[\#F5F7F9\]:not([data-keep-light="true"]):not([data-keep-light="true"] *),
+.dark .bg-\[\#F5F7F9\]\/70:not([data-keep-light="true"]):not([data-keep-light="true"] *),
+.dark .bg-\[\#F5F7F9\]\/65:not([data-keep-light="true"]):not([data-keep-light="true"] *) {
+  background-color: #101820 !important;
+}
+.dark .bg-white:not([data-keep-light="true"]):not([data-keep-light="true"] *),
+.dark .bg-white\/90:not([data-keep-light="true"]):not([data-keep-light="true"] *) {
+  background-color: #1B2A38 !important;
+}
+.dark .bg-\[\#EAF0F3\]:not([data-keep-light="true"]):not([data-keep-light="true"] *),
+.dark .bg-\[\#EAF0F3\]\/80:not([data-keep-light="true"]):not([data-keep-light="true"] *) {
+  background-color: #263B4D !important;
+}
+.dark .hover\:bg-\[\#EAF0F3\]:not([data-keep-light="true"] *):hover,
+.dark .hover\:bg-\[\#EAF0F3\]\/60:not([data-keep-light="true"] *):hover,
+.dark .hover\:bg-\[\#F5F7F9\]:not([data-keep-light="true"] *):hover {
+  background-color: #263B4D !important;
+}
+.dark .text-\[\#1B2A38\]:not([data-keep-light="true"]):not([data-keep-light="true"] *):not([data-fixed-icon="true"]),
+.dark .text-\[\#263B4D\]:not([data-keep-light="true"]):not([data-keep-light="true"] *):not([data-fixed-icon="true"]) {
+  color: #FFFFFF !important;
+}
+.dark .text-\[\#718096\]:not([data-keep-light="true"]):not([data-keep-light="true"] *),
+.dark .text-\[\#94A3B8\]:not([data-keep-light="true"]):not([data-keep-light="true"] *) {
+  color: #B0BEC8 !important;
+}
+.dark .border-\[\#E1E7EC\]:not([data-keep-light="true"]):not([data-keep-light="true"] *),
+.dark .border-\[\#CBD5E1\]:not([data-keep-light="true"]):not([data-keep-light="true"] *),
+.dark .divide-\[\#E1E7EC\]:not([data-keep-light="true"] *) > :not([hidden]) ~ :not([hidden]) {
+  border-color: #344B5D !important;
+}
+.dark .bg-\[\#E8F7F0\] {
+  background-color: rgba(22, 163, 106, 0.16) !important;
+}
+.dark .bg-\[\#FDECEE\] {
+  background-color: rgba(224, 82, 101, 0.18) !important;
+}
+.dark .bg-\[\#FEF6E7\] {
+  background-color: rgba(232, 173, 66, 0.16) !important;
+}
+.dark .text-\[\#9A6700\] {
+  color: #F3C76B !important;
+}
+.dark .text-\[\#0F7A4F\] {
+  color: #4ADE9E !important;
+}
+.dark .text-\[\#B91C32\] {
+  color: #F48695 !important;
+}
+.dark input:not([data-keep-light="true"] *),
+.dark select:not([data-keep-light="true"] *),
+.dark textarea:not([data-keep-light="true"] *) {
+  background-color: #17232E !important;
+  color: #FFFFFF !important;
+  border-color: #344B5D !important;
+}
+.dark input:not([data-keep-light="true"] *)::placeholder,
+.dark textarea:not([data-keep-light="true"] *)::placeholder {
+  color: #8A9BA8 !important;
+}
+.dark thead.bg-\[\#1B2A38\] {
+  background-color: #14212C !important;
+}
+
+/* Transições suaves */
+* {
+  transition-property: background-color, border-color, color, opacity, box-shadow, transform;
+  transition-duration: 0.18s;
+}

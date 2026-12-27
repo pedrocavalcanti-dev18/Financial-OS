@@ -1,0 +1,16 @@
+{
+  "name": "@ai-company-os/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tipos, constantes e utilitários compartilhados",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@ai-company-os/dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dashboard da AI Company OS (Next.js + Tailwind + TypeScript)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@ai-company-os/shared": "file:../../packages/shared",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.5.0",
+    "lucide-react": "^0.468.0",
+    "next-themes": "^0.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.0"
+  }
+}

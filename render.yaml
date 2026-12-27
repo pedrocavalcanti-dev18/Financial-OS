@@ -1,0 +1,90 @@
+# Blueprint de deploy do backend Finance OS no Render (Ordem 016)
+# Documentação: https://render.com/docs/blueprint-spec
+# Nenhuma credencial sensível deve ser versionada neste arquivo (sync: false).
+
+services:
+  - type: web
+    name: finance-os-api
+    runtime: docker
+    plan: starter
+    region: ohio
+    rootDir: apps/finance-api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: INSTALL_DEV
+        value: "false"
+      - key: FINANCE_ENVIRONMENT
+        value: production
+      - key: FINANCE_API_PREFIX
+        value: /api/v1
+      - key: FINANCE_LOG_LEVEL
+        value: INFO
+      - key: FINANCE_DB_SCHEMA
+        value: finance
+      - key: FINANCE_DATABASE_URL
+        sync: false
+      - key: FINANCE_JWT_SECRET
+        generateValue: true
+      - key: FINANCE_JWT_ALGORITHM
+        value: HS256
+      - key: FINANCE_ACCESS_TOKEN_MINUTES
+        value: "30"
+      - key: FINANCE_REFRESH_TOKEN_DAYS
+        value: "7"
+      - key: FINANCE_CORS_ORIGINS
+        sync: false
+      - key: FINANCE_PUBLIC_BASE_URL
+        sync: false
+      - key: FINANCE_COOKIE_SECURE
+        value: "true"
+      - key: FINANCE_COOKIE_SAMESITE
+        value: lax
+      - key: FINANCE_TRUST_PROXY_HEADERS
+        value: "true"
+      - key: FINANCE_PROXY_SHARED_SECRET
+        sync: false
+      - key: FINANCE_STORAGE_BACKEND
+        value: supabase
+      - key: FINANCE_STORAGE_DIR
+        value: /tmp/finance_uploads
+      - key: FINANCE_SUPABASE_URL
+        sync: false
+      - key: FINANCE_SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: FINANCE_SUPABASE_BUCKET_DOCUMENTS
+        value: finance-documents
+      - key: FINANCE_SUPABASE_BUCKET_AVATARS
+        value: finance-avatars
+      - key: FINANCE_SUPABASE_BUCKET_EXPORTS
+        value: finance-exports
+      - key: FINANCE_MAX_UPLOAD_BYTES
+        value: "10485760"
+      - key: FINANCE_MAX_PDF_PAGES
+        value: "10"
+      - key: FINANCE_OCR_LANG
+        value: por+eng
+      - key: FINANCE_OCR_TIMEOUT_SECONDS
+        value: "120"
+      - key: FINANCE_OCR_DPI
+        value: "200"
+      - key: FINANCE_OCR_MIN_CONFIDENCE
+        value: "0.55"
+      - key: FINANCE_DEV_EMAIL_OUTBOX_ENABLED
+        value: "false"
+      - key: FINANCE_SMTP_HOST
+        sync: false
+      - key: FINANCE_SMTP_PORT
+        value: "587"
+      - key: FINANCE_SMTP_USERNAME
+        sync: false
+      - key: FINANCE_SMTP_PASSWORD
+        sync: false
+      - key: FINANCE_SMTP_FROM_EMAIL
+        sync: false
+      - key: FINANCE_SMTP_FROM_NAME
+        value: Finance OS
+      - key: FINANCE_SMTP_SECURITY
+        value: starttls
